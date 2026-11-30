@@ -31,13 +31,27 @@ function layer(draw: (c: C) => void, ink?: string): HTMLCanvasElement {
   return cv;
 }
 
+/** Outline a front layer, but skip edges that sit on top of the back hair, so the hair reads as one piece. */
+function seamlessOutline(c: C, front: HTMLCanvasElement, back: HTMLCanvasElement, covers: HTMLCanvasElement[], ink: string) {
+  const a = (cv: HTMLCanvasElement) => cv.getContext('2d')!.getImageData(0, 0, W, H).data;
+  const F = a(front), B = a(back), Cs = covers.map(a);
+  const op = (d: Uint8ClampedArray, x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H && d[(y * W + x) * 4 + 3] > 0;
+  c.fillStyle = ink;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    if (op(F, x, y)) continue;
+    if (!(op(F, x - 1, y) || op(F, x + 1, y) || op(F, x, y - 1) || op(F, x, y + 1))) continue;
+    const onBackHair = op(B, x, y) && !Cs.some(d => op(d, x, y));
+    if (!onBackHair) c.fillRect(x, y, 1, 1);
+  }
+}
+
 // ── Amelie ───────────────────────────────────────────────────────────────
 const SKIN = '#f7d7c6', SKIN_S = '#e8b49c', HAIR = '#b4875a', HAIR_L = '#d8ae7c', HAIR_D = '#86603f';
 const TEE = '#6f6b4b', TEE_D = '#57543a', JEANS = '#5b78a3', JEANS_D = '#465f85';
 function amelie(c: C) {
   const cx = 70;
   // hair behind: long, loose waves falling well past the shoulders
-  c.drawImage(layer(h => {
+  const backHair = layer(h => {
     h.fillStyle = HAIR; h.beginPath();
     h.moveTo(cx - 15, 262);
     for (let y = 262; y <= 340; y += 2) h.lineTo(cx - 22 - Math.min(5, (y - 262) / 6) + Math.sin(y / 5) * 2, y);
@@ -45,9 +59,10 @@ function amelie(c: C) {
     for (let y = 340; y >= 262; y -= 2) h.lineTo(cx + 22 + Math.min(5, (y - 262) / 6) - Math.sin(y / 5 + 1) * 2, y);
     h.closePath(); h.fill();
     ell(h, cx, 270, 19, 16, HAIR);
-  }, '#5a3d28'), 0, 0);
+  }, '#5a3d28');
+  c.drawImage(backHair, 0, 0);
   // body
-  c.drawImage(layer(h => {
+  const bodyL = layer(h => {
     P(h, cx - 5, 296, 10, 10, SKIN_S);                                        // neck
     h.fillStyle = TEE; h.beginPath(); h.moveTo(cx - 20, 308); h.quadraticCurveTo(cx, 300, cx + 20, 308);
     h.lineTo(cx + 25, 330); h.lineTo(cx + 19, 332); h.lineTo(cx + 18, 362); h.lineTo(cx - 18, 362); h.lineTo(cx - 19, 332); h.lineTo(cx - 25, 330); h.closePath(); h.fill();
@@ -57,7 +72,8 @@ function amelie(c: C) {
     // arms: left hangs down, right bends up to hold the drink
     line(h, cx - 22, 330, cx - 25, 356, 7, SKIN); ell(h, cx - 25, 359, 4, 4, SKIN);
     line(h, cx + 22, 330, cx + 24, 343, 7, SKIN); line(h, cx + 24, 343, cx + 12, 345, 7, SKIN);
-  }, '#3b2a2a'), 0, 0);
+  }, '#3b2a2a');
+  c.drawImage(bodyL, 0, 0);
   // details on the body (drawn crisp, no outline)
   P(c, cx - 4, 298, 8, 2, '#d99e82');                         // neck shadow
   P(c, cx - 18, 340, 36, 1, TEE_D); P(c, cx - 1, 364, 2, 30, JEANS_D); P(c, cx - 15, 360, 30, 1, '#3f5577');
@@ -77,9 +93,10 @@ function amelie(c: C) {
   line(c, dx + 8, dy - 2, dx + 12, dy - 12, 2, '#f06fb4');                                          // straw
   ell(c, cx + 12, dy + 13, 4, 3, SKIN); P(c, cx + 9, dy + 11, 2, 1, SKIN_S); P(c, cx + 9, dy + 14, 2, 1, SKIN_S); // fingers wrapped round
   // head
-  c.drawImage(layer(h => { ell(h, cx, 280, 15, 20, SKIN); }, '#8a5a48'), 0, 0);
+  const headL = layer(h => { ell(h, cx, 280, 15, 20, SKIN); }, '#8a5a48');
+  c.drawImage(headL, 0, 0);
   // hair in front: flat middle part, curtains framing the face, waves over the shoulders
-  c.drawImage(layer(h => {
+  const front = layer(h => {
     h.fillStyle = HAIR;
     h.beginPath(); h.ellipse(cx, 266, 17, 9, 0, Math.PI, 0); h.fill();
     for (const sd of [-1, 1]) {
@@ -90,12 +107,13 @@ function amelie(c: C) {
       for (let y = 336; y >= 276; y -= 2) h.lineTo(cx + sd * (11 + (y - 276) / 7 + Math.sin(y / 4.5 + 1) * 1.5), y);
       h.quadraticCurveTo(cx + sd * 11, 266, cx + sd * 2, 260); h.closePath(); h.fill();
     }
-  }, '#5a3d28'), 0, 0);
+  });
+  c.drawImage(front, 0, 0);
+  seamlessOutline(c, front, backHair, [bodyL, headL], '#5a3d28');
   // shading, shine and a few flyaways (it's never perfectly neat)
-  P(c, cx - 1, 257, 2, 7, HAIR_D);
+  P(c, cx, 258, 1, 4, HAIR_D);
   for (const [x, y] of [[-8, 259], [-11, 262], [5, 259], [9, 262], [-17, 284], [15, 290], [-19, 302], [18, 306], [-21, 318], [21, 322], [-18, 330], [17, 330]]) P(c, cx + x, y, 2, 1, HAIR_L);
   for (const [x, y] of [[-14, 276], [13, 278], [-15, 296], [15, 300], [-18, 314], [17, 316], [-23, 300], [23, 306]]) P(c, cx + x, y, 1, 3, HAIR_D);
-  for (const [x, y] of [[-6, 252], [-5, 253], [4, 253], [8, 254], [9, 255], [-16, 256], [16, 258]]) P(c, cx + x, y, 1, 1, HAIR);
   // face: big light blue-grey eyes, soft brows, lots of freckles, a big toothy grin
   for (const ex of [cx - 6, cx + 6]) {
     P(c, ex - 2, 277, 5, 4, '#ffffff');

@@ -5,6 +5,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type HairStyle =
+  | 'shoulderMid'  // shoulder length, middle part, ends flicking out
   | 'shoulderSide' // shoulder length, side part
   | 'longWavy'     // long and wavy, middle part
   | 'bobSide'      // wavy bob, side part
@@ -17,7 +18,7 @@ export type HairStyle =
   | 'fringeBack'   // pulled back with a wispy fringe
   | 'bald';
 
-export type TopStyle = 'tee' | 'stripeLong' | 'layeredTee' | 'hoodie' | 'jumper' | 'shirt' | 'tieDye' | 'floral' | 'gith'; // gith = Good in the Hood tee
+export type TopStyle = 'tee' | 'stripeLong' | 'layeredTee' | 'hoodie' | 'jumper' | 'shirt' | 'tieDye' | 'floral' | 'gith' | 'jersey'; // gith = Good in the Hood tee
 export type BottomStyle = 'skirt' | 'trousers' | 'shorts' | 'leggings';
 export type LayerStyle = 'none' | 'apron' | 'hivis' | 'cardigan' | 'lanyard' | 'vest';
 export type HatStyle = 'none' | 'beanie' | 'cap' | 'hairclip' | 'cowboy';
@@ -80,7 +81,7 @@ export const TEAM: Person[] = [
   {
     id: 'amelie',
     name: 'Amelie',
-    looks: { skin: '#f4cdb4', hair: '#b9824f', hairStyle: 'longWavy', freckles: true },
+    looks: { skin: '#f4cdb4', hair: '#a97d55', hairStyle: 'shoulderMid', freckles: true },
     outfit: { ...base, top: 'tieDye', topColor: '#f1f7f2', accentColor: '#9fdccb', bottom: 'trousers', bottomColor: '#cfd3c8', shoeColor: '#f4f1ea' },
     workSpot: 'shelves',
     lines: [
@@ -227,7 +228,7 @@ export const GROUPS: { id: string; label: string; bags: number }[] = [
 /** Options for making a brand-new volunteer. */
 export const CUSTOM_SKINS = ['#fbe0cf', '#f2cbb0', '#e8b48f', '#c98d64', '#a86d47', '#7c4d32', '#5a3624'];
 export const CUSTOM_HAIRS = ['#1f1814', '#3a2720', '#5b3a26', '#8a6143', '#b9824f', '#d9b075', '#e8d9b5', '#b8462d', '#9a9aa6', '#c46b9a', '#6c7fd1'];
-export const HAIR_STYLES: HairStyle[] = ['shoulderSide', 'longWavy', 'bobSide', 'ponytail', 'short', 'bun', 'curly', 'buzz', 'fringeBob', 'fringeBack', 'bald'];
+export const HAIR_STYLES: HairStyle[] = ['shoulderMid', 'shoulderSide', 'longWavy', 'bobSide', 'ponytail', 'short', 'bun', 'curly', 'buzz', 'fringeBob', 'fringeBack', 'bald'];
 
 export const CLOTHES_COLOURS = [
   '#ffffff', '#f3ead6', '#1f1c22', '#1f2433', '#3c4a6b', '#6f8fc0', '#9fdccb', '#7cc48b',

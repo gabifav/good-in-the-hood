@@ -70,8 +70,8 @@ function drawLegs(c: Ctx, o: Outfit, l: Looks, dir: Dir, f: number) {
 function drawTop(c: Ctx, o: Outfit, l: Looks, dir: Dir, f: number) {
   const side = dir === 'left' || dir === 'right';
   const tc = o.topColor, ac = o.accentColor, skin = l.skin;
-  const longSleeve = o.top === 'stripeLong' || o.top === 'layeredTee' || o.top === 'hoodie' || o.top === 'jumper' || o.top === 'shirt' || o.top === 'floral';
-  const sleeveCol = o.top === 'layeredTee' ? '#f4f1ea' : o.top === 'tieDye' ? '#f4f1ea' : tc;
+  const longSleeve = o.top === 'jersey' || o.top === 'stripeLong' || o.top === 'layeredTee' || o.top === 'hoodie' || o.top === 'jumper' || o.top === 'shirt' || o.top === 'floral';
+  const sleeveCol = o.top === 'jersey' ? '#1d1b22' : o.top === 'layeredTee' ? '#f4f1ea' : o.top === 'tieDye' ? '#f4f1ea' : tc;
   const sleeveLong = longSleeve || o.top === 'tieDye';
   if (!side) {
     P(c, 4, 11, 8, 7, tc);
@@ -83,9 +83,14 @@ function drawTop(c: Ctx, o: Outfit, l: Looks, dir: Dir, f: number) {
     if (dir === 'up') {
       P(c, 5, 11, 6, 1, shade(tc, -0.15));
       if (o.top === 'stripeLong') for (const y of [12, 14, 16]) { P(c, 4, y, 8, 1, ac); }
+      if (o.top === 'jersey') for (const x of [5, 8, 10]) P(c, x, 11, 1, 7, ac);
       if (o.top === 'tieDye' || o.top === 'floral') { P(c, 5, 13, 2, 1, ac); P(c, 9, 15, 2, 1, ac); }
     } else if (o.top === 'stripeLong') {
       for (const y of [12, 14, 16]) { P(c, 4, y, 8, 1, ac); P(c, 2, y + (y > 12 ? la : la), 2, 1, ac); P(c, 12, y + ra, 2, 1, ac); }
+    } else if (o.top === 'jersey') {
+      for (const x of [5, 8, 10]) P(c, x, 11, 1, 7, ac);
+      P(c, 2, 12 + la, 2, 1, tc); P(c, 12, 12 + ra, 2, 1, tc);
+      P(c, 6, 11, 4, 1, shade(tc, -0.45)); P(c, 7, 12, 2, 1, '#1d1b22');
     } else if (o.top === 'tieDye') {
       const spots = [[5, 12], [9, 12], [7, 14], [4, 15], [10, 15], [6, 17], [9, 16], [2, 12 + la], [13, 13 + ra]];
       for (const [x, y] of spots) P(c, x, y, 1, 1, ac);
@@ -120,6 +125,7 @@ function drawTop(c: Ctx, o: Outfit, l: Looks, dir: Dir, f: number) {
     if (o.top === 'stripeLong') for (const y of [12, 14, 16]) { P(c, 5, y, 6, 1, ac); }
     if (o.top === 'gith') { P(c, 8, 13, 2, 1, ac); }
     if (o.top === 'floral') { P(c, 6, 12, 2, 1, ac); P(c, 8, 15, 2, 1, ac); P(c, 6, 13, 1, 1, '#9a5a35'); }
+    if (o.top === 'jersey') { P(c, 6, 11, 1, 7, ac); P(c, 9, 11, 1, 7, ac); }
     if (o.top === 'tieDye') { P(c, 6, 12, 1, 1, ac); P(c, 9, 14, 1, 1, ac); P(c, 6, 16, 2, 1, ac); }
     if (o.top === 'hoodie') P(c, 5, 11, 3, 2, shade(tc, -0.2));
   }
@@ -210,7 +216,7 @@ function drawHair(c: Ctx, l: Looks, dir: Dir) {
   const h = l.hair, hl = shade(h, 0.22), hd = shade(h, -0.2);
   const s = l.hairStyle;
   const side = dir === 'left' || dir === 'right';
-  const len = s === 'longWavy' ? 17 : s === 'shoulderSide' ? 14 : s === 'bobSide' ? 12 : s === 'fringeBob' ? 13 : s === 'curly' ? 11 : 0;
+  const len = s === 'longWavy' ? 17 : s === 'shoulderSide' || s === 'shoulderMid' ? 14 : s === 'bobSide' ? 12 : s === 'fringeBob' ? 13 : s === 'curly' ? 11 : 0;
 
   if (s === 'bald') {
     if (dir === 'down') { P(c, 6, 3, 2, 1, shade(l.skin, 0.35)); P(c, 3, 5, 1, 2, h); P(c, 12, 5, 1, 2, h); }
@@ -253,6 +259,12 @@ function drawHair(c: Ctx, l: Looks, dir: Dir) {
       P(c, 3, 5, 1, len - 5, h); P(c, 12, 5, 1, len - 5, h);
       P(c, 2, 8, 1, len - 8, h); P(c, 13, 8, 1, len - 8, h);
       P(c, 3, 11, 1, 3, hd); P(c, 12, 11, 1, 3, hd);
+      break;
+    case 'shoulderMid':
+      P(c, 7, 3, 2, 1, hd); P(c, 4, 5, 2, 1, h); P(c, 10, 5, 2, 1, h);
+      P(c, 3, 5, 1, len - 5, h); P(c, 12, 5, 1, len - 5, h);
+      P(c, 2, len - 2, 1, 2, h); P(c, 13, len - 2, 1, 2, h);   // ends flick out
+      P(c, 3, 9, 1, 1, hl); P(c, 12, 11, 1, 1, hl); P(c, 3, len - 2, 1, 1, hd); P(c, 12, len - 2, 1, 1, hd);
       break;
     case 'longWavy':
       P(c, 7, 3, 2, 1, hd); P(c, 4, 5, 2, 1, h); P(c, 10, 5, 2, 1, h);

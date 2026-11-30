@@ -6,11 +6,11 @@ import { ui, h, modal, toast, confetti, dialogue } from './dom';
 import { sfx, unlockAudio, audio } from '../audio';
 import * as G from '../main';
 
-const TOPS: [TopStyle, string][] = [['tee', 'T-shirt'], ['gith', 'Good in the Hood tee'], ['stripeLong', 'Striped top'], ['tieDye', 'Tie-dye'], ['floral', 'Floral jumper'], ['layeredTee', 'Layered tee'], ['hoodie', 'Hoodie'], ['jumper', 'Jumper'], ['shirt', 'Polo / shirt']];
+const TOPS: [TopStyle, string][] = [['tee', 'T-shirt'], ['gith', 'Good in the Hood tee'], ['stripeLong', 'Striped top'], ['tieDye', 'Tie-dye'], ['floral', 'Floral jumper'], ['layeredTee', 'Layered tee'], ['hoodie', 'Hoodie'], ['jumper', 'Jumper'], ['shirt', 'Polo / shirt'], ['jersey', 'Soccer jersey']];
 const BOTTOMS: [BottomStyle, string][] = [['trousers', 'Trousers'], ['skirt', 'Skirt'], ['shorts', 'Shorts'], ['leggings', 'Leggings']];
 const LAYERS: [LayerStyle, string][] = [['none', 'None'], ['apron', 'Apron'], ['hivis', 'Hi-vis vest'], ['vest', 'Utility vest'], ['cardigan', 'Cardi / fleece'], ['lanyard', 'Lanyard']];
 const HATS: [HatStyle, string][] = [['none', 'None'], ['beanie', 'Beanie'], ['cap', 'Cap'], ['cowboy', 'Sparkly cowboy hat'], ['hairclip', 'Hair clip']];
-const HAIR_NAMES: Record<HairStyle, string> = { shoulderSide: 'Shoulder, side part', longWavy: 'Long & wavy', bobSide: 'Wavy bob', ponytail: 'Ponytail', short: 'Short', bun: 'Bun', curly: 'Curly', buzz: 'Buzz cut', fringeBob: 'Bob with fringe', fringeBack: 'Pulled back + fringe', bald: 'Bald' };
+const HAIR_NAMES: Record<HairStyle, string> = { shoulderMid: 'Shoulder, middle part', shoulderSide: 'Shoulder, side part', longWavy: 'Long & wavy', bobSide: 'Wavy bob', ponytail: 'Ponytail', short: 'Short', bun: 'Bun', curly: 'Curly', buzz: 'Buzz cut', fringeBob: 'Bob with fringe', fringeBack: 'Pulled back + fringe', bald: 'Bald' };
 
 function screen(cls: string, ...kids: Node[]) {
   const s = h('div', { class: 'screen ' + cls }, ...kids);

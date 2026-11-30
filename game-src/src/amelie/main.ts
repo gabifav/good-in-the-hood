@@ -50,22 +50,21 @@ const SKIN = '#f7d7c6', SKIN_S = '#e8b49c', HAIR = '#a97d55', HAIR_L = '#cfa57a'
 const JERSEY = '#8fc4ea', STRIPE = '#e9f5fc', TRIM = '#3e5f92', UNDER = '#1d1b22', JEANS = '#5b78a3', JEANS_D = '#465f85';
 function amelie(c: C) {
   const cx = 70;
-  // hair behind: shoulder length, ends flicking outward
+  // hair behind: fine, close to the head, shoulder length with a small outward flick
   const backHair = layer(h => {
     h.fillStyle = HAIR; h.beginPath();
-    h.moveTo(cx - 15, 262);
-    for (let y = 262; y <= 314; y += 2) h.lineTo(cx - 20 - Math.min(3, (y - 262) / 12) + Math.sin(y / 5) * 1.5, y);
-    h.lineTo(cx - 27, 320); h.lineTo(cx - 22, 322);
-    for (let x = -20; x <= 20; x += 4) h.lineTo(cx + x, 318 + Math.sin(x / 2) * 2);
-    h.lineTo(cx + 22, 322); h.lineTo(cx + 27, 320);
-    for (let y = 314; y >= 262; y -= 2) h.lineTo(cx + 20 + Math.min(3, (y - 262) / 12) - Math.sin(y / 5 + 1) * 1.5, y);
+    h.moveTo(cx - 13, 264);
+    for (let y = 264; y <= 310; y += 2) h.lineTo(cx - 15 - (y - 264) / 15 + Math.sin(y / 5) * 0.8, y);
+    h.lineTo(cx - 20, 314); h.lineTo(cx - 16, 315); h.lineTo(cx - 11, 304);
+    h.lineTo(cx + 11, 304); h.lineTo(cx + 16, 315); h.lineTo(cx + 20, 314);
+    for (let y = 310; y >= 264; y -= 2) h.lineTo(cx + 15 + (y - 264) / 15 - Math.sin(y / 5 + 1) * 0.8, y);
     h.closePath(); h.fill();
-    ell(h, cx, 270, 19, 16, HAIR);
+    h.beginPath(); h.ellipse(cx, 269, 15, 8, 0, Math.PI, 0); h.fill();
   }, '#5a3d28');
   c.drawImage(backHair, 0, 0);
   // body: sky-blue striped soccer jersey over a black long-sleeve, jeans, sneakers
   const bodyL = layer(h => {
-    P(h, cx - 5, 296, 10, 10, SKIN_S);
+    P(h, cx - 4, 296, 8, 10, SKIN_S);
     h.fillStyle = JERSEY; h.beginPath(); h.moveTo(cx - 20, 308); h.quadraticCurveTo(cx, 301, cx + 20, 308);
     h.lineTo(cx + 26, 326); h.lineTo(cx + 20, 329); h.lineTo(cx + 19, 364); h.lineTo(cx - 19, 364); h.lineTo(cx - 20, 329); h.lineTo(cx - 26, 326); h.closePath(); h.fill();
     P(h, cx - 16, 362, 32, 8, JEANS); P(h, cx - 15, 368, 13, 28, JEANS); P(h, cx + 2, 368, 13, 28, JEANS);
@@ -103,40 +102,40 @@ function amelie(c: C) {
   const bc = ['#ef6b8f', '#7cc48b', '#f4d35e', '#6c7fd1'];
   for (let i = 0; i < 4; i++) P(c, cx - 13 + i, 343 + (i % 2), 1, 1, bc[i]);
   // head
-  const headL = layer(h => { ell(h, cx, 280, 15, 20, SKIN); }, '#8a5a48');
+  const headL = layer(h => { ell(h, cx, 281, 13, 19, SKIN); P(h, cx - 6, 296, 12, 3, SKIN); }, '#8a5a48');
   c.drawImage(headL, 0, 0);
-  // hair in front: middle part, falling to the shoulders with outward flicks
+  // hair in front: flat middle part, thin pieces framing the face down to the shoulders
   const front = layer(h => {
     h.fillStyle = HAIR;
-    h.beginPath(); h.ellipse(cx, 266, 17, 9, 0, Math.PI, 0); h.fill();
+    h.beginPath(); h.moveTo(cx - 14, 270); h.quadraticCurveTo(cx - 12, 261, cx, 261); h.quadraticCurveTo(cx + 12, 261, cx + 14, 270);
+    h.quadraticCurveTo(cx + 8, 264, cx + 1, 264); h.lineTo(cx - 1, 264); h.quadraticCurveTo(cx - 8, 264, cx - 14, 270); h.fill();
     for (const sd of [-1, 1]) {
-      h.beginPath(); h.moveTo(cx, 258);
-      h.quadraticCurveTo(cx + sd * 12, 259, cx + sd * 15, 272);
-      for (let y = 272; y <= 310; y += 2) h.lineTo(cx + sd * (16 + (y - 272) / 14 + Math.sin(y / 4.5) * 1.5), y);
-      h.quadraticCurveTo(cx + sd * 22, 314, cx + sd * 25, 312);          // outward flick
-      h.quadraticCurveTo(cx + sd * 21, 318, cx + sd * 15, 314);
-      for (let y = 310; y >= 276; y -= 2) h.lineTo(cx + sd * (11 + (y - 276) / 9 + Math.sin(y / 4.5 + 1) * 1.2), y);
-      h.quadraticCurveTo(cx + sd * 11, 266, cx + sd * 2, 260); h.closePath(); h.fill();
+      h.beginPath(); h.moveTo(cx + sd * 10, 265);
+      h.quadraticCurveTo(cx + sd * 15, 268, cx + sd * 15, 280);
+      for (let y = 280; y <= 308; y += 2) h.lineTo(cx + sd * (15 + (y - 280) / 12 + Math.sin(y / 4) * 0.8), y);
+      h.quadraticCurveTo(cx + sd * 19, 312, cx + sd * 21, 310);
+      h.quadraticCurveTo(cx + sd * 18, 315, cx + sd * 13, 311);
+      for (let y = 306; y >= 282; y -= 2) h.lineTo(cx + sd * (12 + (y - 282) / 14), y);
+      h.quadraticCurveTo(cx + sd * 12, 270, cx + sd * 10, 265); h.closePath(); h.fill();
     }
   });
   c.drawImage(front, 0, 0);
   seamlessOutline(c, front, backHair, [bodyL, headL], '#5a3d28');
-  // darker roots, lighter ends, soft part
-  P(c, cx, 258, 1, 4, HAIR_D);
-  for (const [x, y] of [[-8, 259], [-11, 262], [5, 259], [9, 262], [-17, 284], [15, 288], [-19, 300], [18, 302], [-22, 312], [22, 312], [-24, 316], [24, 316]]) P(c, cx + x, y, 2, 1, HAIR_L);
-  for (const [x, y] of [[-6, 260], [6, 260], [-13, 266], [13, 266], [-14, 278], [13, 280], [-17, 294], [17, 296]]) P(c, cx + x, y, 1, 2, HAIR_D);
-  // face: big light blue-grey eyes, soft brows, freckles, big toothy grin
-  for (const ex of [cx - 6, cx + 6]) {
-    P(c, ex - 2, 277, 5, 4, '#ffffff');
-    P(c, ex - 1, 277, 3, 4, '#6f93ad'); P(c, ex, 278, 1, 2, '#1d1a24'); P(c, ex - 1, 277, 1, 1, '#ffffff');
-    P(c, ex - 2, 276, 5, 1, '#5a3d32');
-    P(c, ex - 2, 273, 5, 1, '#a07a55');
+  // darker roots at the part, lighter lengths
+  P(c, cx, 261, 1, 3, HAIR_D); P(c, cx - 3, 262, 2, 1, HAIR_D); P(c, cx + 2, 262, 2, 1, HAIR_D);
+  for (const [x, y] of [[-14, 286], [14, 288], [-15, 298], [15, 300], [-18, 310], [18, 310], [-7, 263], [6, 263]]) P(c, cx + x, y, 1, 2, HAIR_L);
+  // face: wide light blue-grey eyes, thin light brows, a long nose line, a toothy smile, light freckles
+  for (const ex of [cx - 5, cx + 5]) {
+    P(c, ex - 2, 278, 4, 3, '#ffffff');
+    P(c, ex - 1, 278, 2, 3, '#6f93ad'); P(c, ex - 1, 279, 1, 1, '#1d1a24'); P(c, ex, 278, 1, 1, '#ffffff');
+    P(c, ex - 2, 277, 4, 1, '#6b4a3c');
+    P(c, ex - 2, 274, 4, 1, '#b28c66');
   }
-  P(c, cx, 283, 1, 3, '#e3a990'); P(c, cx - 1, 286, 3, 1, '#d99a82');
-  for (const [x, y] of [[-5, 283], [-3, 284], [-7, 285], [-4, 286], [3, 283], [5, 284], [7, 285], [4, 286], [-2, 282], [2, 282], [-9, 284], [9, 284]]) P(c, cx + x, y, 1, 1, '#d6997c');
-  P(c, cx - 11, 286, 4, 2, 'rgba(240,140,140,0.6)'); P(c, cx + 8, 286, 4, 2, 'rgba(240,140,140,0.6)');
-  P(c, cx - 7, 289, 1, 1, '#7a2e2e'); P(c, cx + 7, 289, 1, 1, '#7a2e2e');
-  P(c, cx - 6, 290, 13, 1, '#7a2e2e'); P(c, cx - 5, 291, 11, 2, '#fffaf0'); P(c, cx - 4, 293, 9, 1, '#b9605a'); P(c, cx - 3, 294, 7, 1, '#7a2e2e');
+  P(c, cx, 282, 1, 4, '#e7b29a'); P(c, cx - 1, 286, 1, 1, '#d99a82'); P(c, cx + 1, 286, 1, 1, '#d99a82');
+  for (const [x, y] of [[-4, 283], [-6, 284], [4, 283], [6, 284], [-3, 285], [3, 285]]) P(c, cx + x, y, 1, 1, '#e0a88c');
+  P(c, cx - 10, 285, 3, 2, 'rgba(240,140,140,0.45)'); P(c, cx + 8, 285, 3, 2, 'rgba(240,140,140,0.45)');
+  P(c, cx - 6, 288, 1, 1, '#8a3a36'); P(c, cx + 6, 288, 1, 1, '#8a3a36');
+  P(c, cx - 5, 289, 11, 1, '#8a3a36'); P(c, cx - 4, 290, 9, 2, '#fffaf0'); P(c, cx - 3, 292, 7, 1, '#c2706a');
   // her iced chocolate on the floor beside her
   const dx = 24, dy = 384;
   c.drawImage(layer(h => { h.fillStyle = 'rgba(255,255,255,0.95)'; h.beginPath(); h.moveTo(dx, dy); h.lineTo(dx + 12, dy); h.lineTo(dx + 10, dy + 18); h.lineTo(dx + 2, dy + 18); h.closePath(); h.fill(); }, '#3b2a2a'), 0, 0);

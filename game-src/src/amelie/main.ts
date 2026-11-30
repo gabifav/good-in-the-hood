@@ -46,75 +46,86 @@ function seamlessOutline(c: C, front: HTMLCanvasElement, back: HTMLCanvasElement
 }
 
 // ── Amelie ───────────────────────────────────────────────────────────────
-const SKIN = '#f7d7c6', SKIN_S = '#e8b49c', HAIR = '#b4875a', HAIR_L = '#d8ae7c', HAIR_D = '#86603f';
-const TEE = '#6f6b4b', TEE_D = '#57543a', JEANS = '#5b78a3', JEANS_D = '#465f85';
+const SKIN = '#f7d7c6', SKIN_S = '#e8b49c', HAIR = '#a97d55', HAIR_L = '#cfa57a', HAIR_D = '#7a573b';
+const JERSEY = '#8fc4ea', STRIPE = '#e9f5fc', TRIM = '#3e5f92', UNDER = '#1d1b22', JEANS = '#5b78a3', JEANS_D = '#465f85';
 function amelie(c: C) {
   const cx = 70;
-  // hair behind: long, loose waves falling well past the shoulders
+  // hair behind: shoulder length, ends flicking outward
   const backHair = layer(h => {
     h.fillStyle = HAIR; h.beginPath();
     h.moveTo(cx - 15, 262);
-    for (let y = 262; y <= 340; y += 2) h.lineTo(cx - 22 - Math.min(5, (y - 262) / 6) + Math.sin(y / 5) * 2, y);
-    for (let x = -26; x <= 26; x += 4) h.lineTo(cx + x, 340 + Math.sin(x) * 3 + (Math.abs(x) > 18 ? 2 : 0));
-    for (let y = 340; y >= 262; y -= 2) h.lineTo(cx + 22 + Math.min(5, (y - 262) / 6) - Math.sin(y / 5 + 1) * 2, y);
+    for (let y = 262; y <= 314; y += 2) h.lineTo(cx - 20 - Math.min(3, (y - 262) / 12) + Math.sin(y / 5) * 1.5, y);
+    h.lineTo(cx - 27, 320); h.lineTo(cx - 22, 322);
+    for (let x = -20; x <= 20; x += 4) h.lineTo(cx + x, 318 + Math.sin(x / 2) * 2);
+    h.lineTo(cx + 22, 322); h.lineTo(cx + 27, 320);
+    for (let y = 314; y >= 262; y -= 2) h.lineTo(cx + 20 + Math.min(3, (y - 262) / 12) - Math.sin(y / 5 + 1) * 1.5, y);
     h.closePath(); h.fill();
     ell(h, cx, 270, 19, 16, HAIR);
   }, '#5a3d28');
   c.drawImage(backHair, 0, 0);
-  // body
+  // body: sky-blue striped soccer jersey over a black long-sleeve, jeans, sneakers
   const bodyL = layer(h => {
-    P(h, cx - 5, 296, 10, 10, SKIN_S);                                        // neck
-    h.fillStyle = TEE; h.beginPath(); h.moveTo(cx - 20, 308); h.quadraticCurveTo(cx, 300, cx + 20, 308);
-    h.lineTo(cx + 25, 330); h.lineTo(cx + 19, 332); h.lineTo(cx + 18, 362); h.lineTo(cx - 18, 362); h.lineTo(cx - 19, 332); h.lineTo(cx - 25, 330); h.closePath(); h.fill();
-    // jeans + sneakers
-    P(h, cx - 16, 360, 32, 8, JEANS); P(h, cx - 15, 366, 13, 30, JEANS); P(h, cx + 2, 366, 13, 30, JEANS);
+    P(h, cx - 5, 296, 10, 10, SKIN_S);
+    h.fillStyle = JERSEY; h.beginPath(); h.moveTo(cx - 20, 308); h.quadraticCurveTo(cx, 301, cx + 20, 308);
+    h.lineTo(cx + 26, 326); h.lineTo(cx + 20, 329); h.lineTo(cx + 19, 364); h.lineTo(cx - 19, 364); h.lineTo(cx - 20, 329); h.lineTo(cx - 26, 326); h.closePath(); h.fill();
+    P(h, cx - 16, 362, 32, 8, JEANS); P(h, cx - 15, 368, 13, 28, JEANS); P(h, cx + 2, 368, 13, 28, JEANS);
     P(h, cx - 17, 394, 16, 8, '#f4f1ea'); P(h, cx + 1, 394, 16, 8, '#f4f1ea');
-    // arms: left hangs down, right bends up to hold the drink
-    line(h, cx - 22, 330, cx - 25, 356, 7, SKIN); ell(h, cx - 25, 359, 4, 4, SKIN);
-    line(h, cx + 22, 330, cx + 24, 343, 7, SKIN); line(h, cx + 24, 343, cx + 12, 345, 7, SKIN);
-  }, '#3b2a2a');
+    // black sleeves: both arms curl in to hug the plush at her chest
+    line(h, cx - 23, 326, cx - 22, 342, 7, UNDER); line(h, cx - 22, 342, cx - 8, 346, 7, UNDER);
+    line(h, cx + 23, 326, cx + 22, 342, 7, UNDER); line(h, cx + 22, 342, cx + 8, 346, 7, UNDER);
+  }, '#2a2530');
   c.drawImage(bodyL, 0, 0);
-  // details on the body (drawn crisp, no outline)
-  P(c, cx - 4, 298, 8, 2, '#d99e82');                         // neck shadow
-  P(c, cx - 18, 340, 36, 1, TEE_D); P(c, cx - 1, 364, 2, 30, JEANS_D); P(c, cx - 15, 360, 30, 1, '#3f5577');
-  for (const [x, y] of [[-8, 316], [2, 314], [-4, 322], [6, 320], [-10, 326], [8, 328]]) P(c, cx + x, y, 4, 2, '#8b8763'); // faded band-tee print
-  P(c, cx - 17, 400, 16, 2, '#c9c4b8'); P(c, cx + 1, 400, 16, 2, '#c9c4b8');                // soles
-  P(c, cx - 12, 396, 3, 1, '#a9a49a'); P(c, cx + 6, 396, 3, 1, '#a9a49a');                  // laces
-  // friendship bracelets on the left wrist
-  const bc = ['#ef6b8f', '#7cc48b', '#f4d35e', '#6c7fd1', '#ffffff', '#ef8a5b'];
-  for (let i = 0; i < 6; i++) P(c, cx - 28 + i, 352, 1, 1, bc[i]); for (let i = 0; i < 6; i++) P(c, cx - 28 + i, 354, 1, 1, bc[(i + 3) % 6]);
-  // iced chocolate in her right hand
-  const dx = cx + 4, dy = 330;
-  c.drawImage(layer(h => { h.fillStyle = 'rgba(255,255,255,0.95)'; h.beginPath(); h.moveTo(dx, dy); h.lineTo(dx + 12, dy); h.lineTo(dx + 10, dy + 18); h.lineTo(dx + 2, dy + 18); h.closePath(); h.fill(); }, '#3b2a2a'), 0, 0);
-  P(c, dx + 1, dy + 6, 10, 11, '#6b3b22'); P(c, dx + 2, dy + 16, 8, 1, '#5a301b');
-  ell(c, dx + 6, dy + 2, 7, 4, '#fff8ee'); ell(c, dx + 6, dy - 1, 4, 3, '#fff8ee');                 // cream
-  P(c, dx + 3, dy + 1, 2, 1, '#7a4428'); P(c, dx + 7, dy - 1, 2, 1, '#7a4428'); P(c, dx + 9, dy + 2, 1, 1, '#7a4428'); // drizzle
-  P(c, dx + 3, dy + 9, 2, 2, '#cfe9f5'); P(c, dx + 7, dy + 12, 2, 2, '#cfe9f5');                   // ice
-  line(c, dx + 8, dy - 2, dx + 12, dy - 12, 2, '#f06fb4');                                          // straw
-  ell(c, cx + 12, dy + 13, 4, 3, SKIN); P(c, cx + 9, dy + 11, 2, 1, SKIN_S); P(c, cx + 9, dy + 14, 2, 1, SKIN_S); // fingers wrapped round
+  // jersey stripes, collar and trim
+  c.save(); c.globalCompositeOperation = 'source-atop';
+  c.restore();
+  for (let x = cx - 18; x <= cx + 18; x += 6) for (let y = 306; y < 363; y++) {
+    const half = y < 329 ? 20 + (y - 308) * 0.3 : 19;
+    if (Math.abs(x - cx) < half - 1) P(c, x, y, 2, 1, STRIPE);
+  }
+  P(c, cx - 6, 304, 12, 2, TRIM); P(c, cx - 4, 306, 8, 1, TRIM); P(c, cx - 2, 307, 4, 2, UNDER); // collar with black top showing
+  P(c, cx - 25, 325, 5, 1, TRIM); P(c, cx + 20, 325, 5, 1, TRIM);                               // sleeve trim
+  P(c, cx - 1, 366, 2, 28, JEANS_D); P(c, cx - 15, 362, 30, 1, '#3f5577');
+  P(c, cx - 17, 400, 16, 2, '#c9c4b8'); P(c, cx + 1, 400, 16, 2, '#c9c4b8');
+  P(c, cx - 12, 396, 3, 1, '#a9a49a'); P(c, cx + 6, 396, 3, 1, '#a9a49a');
+  // her turtle plush, hugged at her chest
+  const tx = cx, ty = 340;
+  c.drawImage(layer(h => {
+    ell(h, tx, ty + 5, 10, 7, '#b9dc9a');              // body
+    ell(h, tx, ty - 6, 8, 6, '#b9dc9a');               // head
+    ell(h, tx, ty + 1, 13, 6, '#f2e08a');              // shell rim
+    ell(h, tx, ty - 1, 11, 5, '#8fb86a');              // shell top
+  }, '#3f5a2c'), 0, 0);
+  for (const [x, y] of [[-6, -2], [-1, -3], [4, -2], [-3, 1], [2, 1], [7, 0]]) P(c, tx + x, ty + y, 2, 1, '#6f9a4e');
+  P(c, tx - 3, ty - 7, 1, 2, '#1d1a24'); P(c, tx + 3, ty - 7, 1, 2, '#1d1a24'); P(c, tx - 1, ty - 4, 3, 1, '#7e9e66');
+  // hands holding it
+  ell(c, cx - 9, 346, 3, 3, SKIN); ell(c, cx + 9, 346, 3, 3, SKIN);
+  // a couple of friendship bracelets peeking out
+  const bc = ['#ef6b8f', '#7cc48b', '#f4d35e', '#6c7fd1'];
+  for (let i = 0; i < 4; i++) P(c, cx - 13 + i, 343 + (i % 2), 1, 1, bc[i]);
   // head
   const headL = layer(h => { ell(h, cx, 280, 15, 20, SKIN); }, '#8a5a48');
   c.drawImage(headL, 0, 0);
-  // hair in front: flat middle part, curtains framing the face, waves over the shoulders
+  // hair in front: middle part, falling to the shoulders with outward flicks
   const front = layer(h => {
     h.fillStyle = HAIR;
     h.beginPath(); h.ellipse(cx, 266, 17, 9, 0, Math.PI, 0); h.fill();
     for (const sd of [-1, 1]) {
       h.beginPath(); h.moveTo(cx, 258);
       h.quadraticCurveTo(cx + sd * 12, 259, cx + sd * 15, 272);
-      for (let y = 272; y <= 336; y += 2) h.lineTo(cx + sd * (16 + (y - 272) / 12 + Math.sin(y / 4.5) * 1.8), y);
-      h.lineTo(cx + sd * 21, 338);
-      for (let y = 336; y >= 276; y -= 2) h.lineTo(cx + sd * (11 + (y - 276) / 7 + Math.sin(y / 4.5 + 1) * 1.5), y);
+      for (let y = 272; y <= 310; y += 2) h.lineTo(cx + sd * (16 + (y - 272) / 14 + Math.sin(y / 4.5) * 1.5), y);
+      h.quadraticCurveTo(cx + sd * 22, 314, cx + sd * 25, 312);          // outward flick
+      h.quadraticCurveTo(cx + sd * 21, 318, cx + sd * 15, 314);
+      for (let y = 310; y >= 276; y -= 2) h.lineTo(cx + sd * (11 + (y - 276) / 9 + Math.sin(y / 4.5 + 1) * 1.2), y);
       h.quadraticCurveTo(cx + sd * 11, 266, cx + sd * 2, 260); h.closePath(); h.fill();
     }
   });
   c.drawImage(front, 0, 0);
   seamlessOutline(c, front, backHair, [bodyL, headL], '#5a3d28');
-  // shading, shine and a few flyaways (it's never perfectly neat)
+  // darker roots, lighter ends, soft part
   P(c, cx, 258, 1, 4, HAIR_D);
-  for (const [x, y] of [[-8, 259], [-11, 262], [5, 259], [9, 262], [-17, 284], [15, 290], [-19, 302], [18, 306], [-21, 318], [21, 322], [-18, 330], [17, 330]]) P(c, cx + x, y, 2, 1, HAIR_L);
-  for (const [x, y] of [[-14, 276], [13, 278], [-15, 296], [15, 300], [-18, 314], [17, 316], [-23, 300], [23, 306]]) P(c, cx + x, y, 1, 3, HAIR_D);
-  // face: big light blue-grey eyes, soft brows, lots of freckles, a big toothy grin
+  for (const [x, y] of [[-8, 259], [-11, 262], [5, 259], [9, 262], [-17, 284], [15, 288], [-19, 300], [18, 302], [-22, 312], [22, 312], [-24, 316], [24, 316]]) P(c, cx + x, y, 2, 1, HAIR_L);
+  for (const [x, y] of [[-6, 260], [6, 260], [-13, 266], [13, 266], [-14, 278], [13, 280], [-17, 294], [17, 296]]) P(c, cx + x, y, 1, 2, HAIR_D);
+  // face: big light blue-grey eyes, soft brows, freckles, big toothy grin
   for (const ex of [cx - 6, cx + 6]) {
     P(c, ex - 2, 277, 5, 4, '#ffffff');
     P(c, ex - 1, 277, 3, 4, '#6f93ad'); P(c, ex, 278, 1, 2, '#1d1a24'); P(c, ex - 1, 277, 1, 1, '#ffffff');
@@ -122,10 +133,18 @@ function amelie(c: C) {
     P(c, ex - 2, 273, 5, 1, '#a07a55');
   }
   P(c, cx, 283, 1, 3, '#e3a990'); P(c, cx - 1, 286, 3, 1, '#d99a82');
-  for (const [x, y] of [[-5, 283], [-3, 284], [-7, 285], [-4, 286], [3, 283], [5, 284], [7, 285], [4, 286], [-2, 282], [2, 282], [-9, 284], [9, 284], [-6, 287], [6, 287]]) P(c, cx + x, y, 1, 1, '#cf8f70');
-  P(c, cx - 11, 286, 4, 2, 'rgba(240,140,140,0.65)'); P(c, cx + 8, 286, 4, 2, 'rgba(240,140,140,0.65)');
+  for (const [x, y] of [[-5, 283], [-3, 284], [-7, 285], [-4, 286], [3, 283], [5, 284], [7, 285], [4, 286], [-2, 282], [2, 282], [-9, 284], [9, 284]]) P(c, cx + x, y, 1, 1, '#d6997c');
+  P(c, cx - 11, 286, 4, 2, 'rgba(240,140,140,0.6)'); P(c, cx + 8, 286, 4, 2, 'rgba(240,140,140,0.6)');
   P(c, cx - 7, 289, 1, 1, '#7a2e2e'); P(c, cx + 7, 289, 1, 1, '#7a2e2e');
-  P(c, cx - 6, 290, 13, 1, '#7a2e2e'); P(c, cx - 5, 291, 11, 2, '#ffffff'); P(c, cx - 4, 293, 9, 1, '#b9605a'); P(c, cx - 3, 294, 7, 1, '#7a2e2e');
+  P(c, cx - 6, 290, 13, 1, '#7a2e2e'); P(c, cx - 5, 291, 11, 2, '#fffaf0'); P(c, cx - 4, 293, 9, 1, '#b9605a'); P(c, cx - 3, 294, 7, 1, '#7a2e2e');
+  // her iced chocolate on the floor beside her
+  const dx = 24, dy = 384;
+  c.drawImage(layer(h => { h.fillStyle = 'rgba(255,255,255,0.95)'; h.beginPath(); h.moveTo(dx, dy); h.lineTo(dx + 12, dy); h.lineTo(dx + 10, dy + 18); h.lineTo(dx + 2, dy + 18); h.closePath(); h.fill(); }, '#3b2a2a'), 0, 0);
+  P(c, dx + 1, dy + 6, 10, 11, '#6b3b22'); P(c, dx + 2, dy + 16, 8, 1, '#5a301b');
+  ell(c, dx + 6, dy + 2, 7, 4, '#fff8ee'); ell(c, dx + 6, dy - 1, 4, 3, '#fff8ee');
+  P(c, dx + 3, dy + 1, 2, 1, '#7a4428'); P(c, dx + 7, dy - 1, 2, 1, '#7a4428');
+  P(c, dx + 3, dy + 9, 2, 2, '#cfe9f5'); P(c, dx + 7, dy + 12, 2, 2, '#cfe9f5');
+  line(c, dx + 8, dy - 2, dx + 12, dy - 12, 2, '#f06fb4');
 }
 
 // ── The spider hat on a plinth ─────────────────────────────────────────────

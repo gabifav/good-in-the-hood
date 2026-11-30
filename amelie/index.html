@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Amelie's Wallpaper</title>
+  <meta name="theme-color" content="#d162a4" />
+  <link rel="icon" href="../icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ink: #3b1030; --bg: #2a1023; --card: #fff4f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: #fff; font-family: "Pixelify Sans", system-ui, sans-serif; }
+    main { max-width: 520px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-left)) 40px; display: grid; gap: 14px; justify-items: center; text-align: center; }
+    h1 { margin: 0; font-size: 26px; }
+    p { margin: 0; color: #f3cfe2; }
+    canvas { width: min(300px, 80vw); height: auto; border-radius: 26px; image-rendering: pixelated; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+    .msgs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    button { font: inherit; font-size: 16px; border: 3px solid #fff; background: transparent; color: #fff; border-radius: 12px; padding: 8px 12px; cursor: pointer; }
+    button.on { background: #fff; color: var(--ink); }
+    button.save { background: #d162a4; border-color: #d162a4; font-size: 18px; padding: 12px 22px; }
+  </style>
+  <script type="module" crossorigin src="../assets/amelie-DkGMqTLy.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/art-C9j3LA5D.js">
+</head>
+<body>
+  <main>
+    <h1>Amelie's Wallpaper</h1>
+    <p>Pick a message, then save it and set it as your lock screen.</p>
+    <canvas id="wp" width="1170" height="2532" aria-label="Phone wallpaper with pixel-art Amelie"></canvas>
+    <div class="msgs" id="msgs"></div>
+    <button class="save" id="save">💾 Save wallpaper</button>
+  </main>
+</body>
+</html>
